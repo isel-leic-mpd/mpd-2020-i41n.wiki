@@ -12,6 +12,9 @@ _26-02-2020_
 * Âmbito da disciplina de Modelação e Padrões de Desenho
 * Evolução das linguagens OO que passam a incluir construções do paradigma funcional (e.g. lambdas)
 * Relativizar a importância dos padrões de desenho OO em linguagens "híbridas" (linguagens OO com construções funcionais, tais como lambdas).
+* Existem 23 padrões de desenho OO catalogados no livro do **Eric Gamma et al**.
+* Conceito de **aplicação empresarial** (referência a **Martin Fowler**)
+* Padrões de Desenho para aplicações empresariais
 * Introdução à Programação Assíncrona.
 * Atenção ao **Número crescente de bibliotecas com APIs assíncronas**.
 * Promover a **concorrência** sem a programação explícita com _threads_ (aspectos internos tratados em Programação Concorrente)
