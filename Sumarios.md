@@ -1,6 +1,8 @@
 **Aulas**:
 * _26-02-2020_ - [Aula 01 - Apresentação](#aula-01)
 * _02-03-2020_ - [Aula 02 - _Domain_](#aula-02)
+* _04-03-2020_ - [Aula 03 - PD Strategy e Injecção de Dependências](#aula-03)
+* _04-03-2020_ - [Aula 04 - PD Template Method; Queries naif; _Behavior Parameterization_ (Cap 2 -- Modern Java in Action)](#aula-04)
 
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
