@@ -3,11 +3,15 @@
 Adicionar a [WeatherWebApiTest.java](https://github.com/isel-leic-mpd/mpd-2020-i41n/blob/master/aula02/src/test/java/pt/isel/mpd/WeatherWebApiTest.java)
 um teste unitário para `search()`.
 
-## <a name="tpc-02">TPC 02 - Completar a implementação de `LazyQueries`</a> ##
+## <a name="tpc-02">TPC 04 - Teste unitário para o `search`</a> ##
+
+Realize um teste unitário para validar o funcionamento do método `search()` de `WeatherWebApi`.
+
+## <a name="tpc-03">TPC 03 - Completar a implementação de `LazyQueries`</a> ##
 
 Implementar o método `filter()` de `LazyQueries` de forma _lazy_ e fazer um teste unitário para essa operação.
 
-## <a name="tpc-02">TPC 03 - Implemente `distinct`, `concat` e `interleave` em `LazyQueries`</a> ##
+## <a name="tpc-04">TPC 04 - Implemente `distinct`, `concat` e `interleave` em `LazyQueries`</a> ##
 
 Implemente os seguintes métodos lazy e respectivos testes unitários:
 
