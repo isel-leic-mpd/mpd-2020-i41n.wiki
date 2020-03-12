@@ -3,6 +3,9 @@
 * _02-03-2020_ - [Aula 02 - _Domain_](#aula-02)
 * _04-03-2020_ - [Aula 03 - PD Strategy e Injecção de Dependências](#aula-03)
 * _04-03-2020_ - [Aula 04 - PD Template Method; Queries naif; _Behavior Parameterization_ (Cap 2 -- Modern Java in Action)](#aula-04)
+* _09-03-2020_ - [Aula 05 - Lambdas; Genéricos; Queries Lazy (Cap 3 -- Modern Java in Action)](#aula-05)
+* _11-03-2020_ - [Aula 06 - Sequências; Implementações Lazy de `Iterable<T>`</a>](#aula-06)
+* _11-03-2020_ - [Aula 07 - Method References (secção 3.6)</a>](#aula-07)
 
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
@@ -124,3 +127,39 @@
 * Comparação entre [Sequencias versus Colecções](collections-versus-sequences.pdf).
 
 
+## <a name="aula-06">Aula 06 - Sequências; Implementações Lazy de `Iterable<T>`</a>
+
+* Sequências infinitas – sequências baseadas no resultado de uma função -- e.g. aplicar ao `Math::random`.
+* Sequências infinitas são obrigatoriamente _Lazy_ `=>` não é possível manter uma lista auxiliar com os elementos.
+* Implementar `Iterable<T> generate(Supplier<T> s)`
+   * Implementação _lazy_ com um iterador auxiliar.
+* Operações de _short-circuit_ - computação finita sobre uma sequência infinita. E.g. `limit()`, `first()`.
+   * E.g. `limit(generate(() -> rand.nextInt()), 7);`
+* Categorias de operações sobre sequências:
+  * _intermédias_ -- e.g. `map()`, `filter()`, `limit()`: `Seq -> Seq`
+  * _factory_ -- e.g. `generate()`, `iterate()`: `... -> Seq` 
+  * _terminais_ -- e.g. `first()`, `max()`: `Seq -> R`
+  * _short-circuiting_ -- e.g. `first()`, `limit()`
+
+## <a name="aula-07">Aula 07 - Method References (secção 3.6)</a>
+
+* Tornar `WeatherWebApi` totalmente _Lazy_ adiando IO até os seus resultados serem iterados;
+* Como testar se `WeatherWebApi` é lazy?
+  1. Implementação de `RequestMediator` que contabiliza o número de pedidos IO
+  2. `AbstractRequest` `<|------` `RequestMediator` `------->` `HttpRequest`
+* Implementação _lazy_ de `IteratorInputStream` e sua utilização em `AbstractRequest`.
+* Impossibilidade de usar _try-with-resources_ sobre o `InputStream` passado a `IteratorInputStream`
+***
+* Papel da Anotação `@FunctionalInterface`
+* Análise de funções do `java.util.function` e respectivos **descritores de
+  funções**: `Predicate<T>`, `Function<T,R>`,  `Supplier<T>` e `Consumer<T>`.
+***
+* Um **Tipo Função** = Interface com 1 método (_Interface Funcional_)
+* **Descritor** de uma Função versus **Assinatura**
+* **Descritor** de uma Função: `Tipos de Parâmetros` `=>` `Tipo de Retorno`
+* Sintaxe de **Method References** e conceito de **target reference**
+* As 3 formas de **target reference** em Java -- exemplos:
+   * métodos estáticos e.g. `Math::random`;
+   * métodos de instância para um objecto existente --e.g. `out::println`
+   * método de instância para objecto, que corresponderá ao **primeiro argumento da lambda** -- e.g. `WeatherInfo::getTempC`
+* Preferência pela utilização de **Method Reference** no lugar de lambda, sempre que a lamba apenas faça o reencaminhamento para um método => **Evita uma indirecção adicional**
