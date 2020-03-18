@@ -17,5 +17,11 @@ Implemente os seguintes métodos lazy e respectivos testes unitários:
 
 1. `public static <T> Iterable<T> distinct(Iterable<T> src)` -- retorna uma nova sequência com os elementos de `src` sem repetições (segundo o `equals`)
 1. `public static <T> Iterable<T> concat(Iterable<T> src, Iterable<T> other)` -- retorna uma nova sequência com os elementos de `src` seguidos dos elementos de `other`
-
 1. `public static <T> Iterable<T> interleave(Iterable<T> src, Iterable<T> other)` -- retorna uma nova sequência com os elementos de `src` intercalados com os elementos de `other`
+
+## <a name="tpc-05">TPC 05 - Corrigir o `pastWeather` de WeatherRestful</a> ##
+
+1. Corrigir o método `pastWeather` de `WeatherRestful` para que passe a aceder à Web API Restful
+em vez de obter os dados em CSV.
+2. Criar os `resources` necessários para que o teste unitário `WeatherServiceTest` `testPastWeatherOfFaroCity`
+passe a funcionar com o `MockRequest`.
