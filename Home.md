@@ -3,7 +3,7 @@
 * [Sumários](Sumarios)
 * [Avaliação](Avaliacao)
 * [TPC](TPC)
-* Trabalhos (brevemente)
+* [Trabalhos](https://github.com/isel-leic-mpd/boardstar)
 * Exames passados (o modelo actual segue a **estrutura dos exames de 2018**):
   * [isel-mp-2016-teste1-v3.pdf](isel-mp-2016-teste1-v3.pdf)
   * [isel-mp-2016-teste2-v2.pdf](isel-mp-2016-teste2-v2.pdf)
