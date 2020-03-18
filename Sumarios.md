@@ -6,7 +6,8 @@
 * _09-03-2020_ - [Aula 05 - Lambdas; Genéricos; Queries Lazy (Cap 3 -- Modern Java in Action)](#aula-05)
 * _11-03-2020_ - [Aula 06 - Sequências; Implementações Lazy de `Iterable<T>`</a>](#aula-06)
 * _11-03-2020_ - [Aula 07 - Method References (secção 3.6)</a>](#aula-07)
-
+* _18-03-2020_ - [Aula 08 - Modelo de Domínio versus DTOs](#aula-08)
+* _18-03-2020_ - [Aula 09 - Json e Restful API](#aula-09)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
@@ -191,3 +192,9 @@
     * Instanciados por serviços, e.g. `WeatherService`
 * `WeatherService` `------>` `WeatherWebApi` `------>` `Request`
 
+## <a name="aula-09">Aula 09 - Json e Restful API</a>
+
+* Introdução à notação [**JSON**](http://json.org/)
+* Análise da estrutura da resposta JSON de `api.worldweatheronline.com` para `/search` e `/pastWeather`
+* Implementação das classes DTO de suporte à API Rest de World Weather Online.
+* Implementação de `WeatherRestful` como implementação da interface `WeatherApi`
