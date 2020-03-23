@@ -8,6 +8,7 @@
 * _11-03-2020_ - [Aula 07 - Method References (secção 3.6)</a>](#aula-07)
 * _18-03-2020_ - [Aula 08 - Modelo de Domínio versus DTOs](#aula-08)
 * _18-03-2020_ - [Aula 09 - Json e Restful API](#aula-09)
+* _23-03-2020_ - [Aula 10 - `Optional<T>`](#aula-10)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
@@ -198,3 +199,24 @@
 * Análise da estrutura da resposta JSON de `api.worldweatheronline.com` para `/search` e `/pastWeather`
 * Implementação das classes DTO de suporte à API Rest de World Weather Online.
 * Implementação de `WeatherRestful` como implementação da interface `WeatherApi`
+
+## <a name="aula-10">Aula 10 - `Optional<T>`</a>
+
+* Correcção do TPC.
+***
+* O que retornar numa operação terminal para uma sequência vazia?
+  * O que retorna o max() para uma sequencia vazia?
+  * O que retorna o first() para uma sequencia vaiza?
+* Resposta: Não deve ser `null`
+* `Optional<T>`:
+  * Contentor de um Valor 
+  * pode estar Vazio ou conter um Valor.
+  * Imutável
+API Optional:
+ * métodos estático `of(T)` `=>` `isPresent() = true` e `get() => T`
+ * métodos estático `empty()` `=>` `Optional<T>` `isPresent() = false` e `get() => Exception`
+* `Optional<T>`
+   * `isPresent()` – retorna `true` se contiver um valor
+   * `get()`: `T` – retorna o valor presente, caso contrário lança `NoSuchElementException`
+***
+* Esclarecimento de dúvidas do Trabalho 1.
