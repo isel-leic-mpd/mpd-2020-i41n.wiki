@@ -8,7 +8,7 @@
 * _11-03-2020_ - [Aula 07 - Method References (secção 3.6)</a>](#aula-07)
 * _18-03-2020_ - [Aula 08 - Modelo de Domínio versus DTOs](#aula-08)
 * _18-03-2020_ - [Aula 09 - Json e Restful API](#aula-09)
-* _23-03-2020_ - [Aula 10 - `Optional<T>`](#aula-10)
+* _23-03-2020_ - [Aula 10 - `Optional<T>` (capítulo 11)](#aula-10)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
@@ -200,7 +200,7 @@
 * Implementação das classes DTO de suporte à API Rest de World Weather Online.
 * Implementação de `WeatherRestful` como implementação da interface `WeatherApi`
 
-## <a name="aula-10">Aula 10 - `Optional<T>`</a>
+## <a name="aula-10">Aula 10 - `Optional<T>` (capítulo 11)</a>
 
 * Correcção do TPC.
 ***
