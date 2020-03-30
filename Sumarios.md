@@ -240,7 +240,7 @@ Comparator<Weather> cmp = Cmp.by(WeatherInfo::getDesc)
 ```
 * Observação do Padrão de desenho _Decorator_ em `Cmp`:
 
-<img src="cmp.jpg" width="400px">
+<img src="Cmp.jpg" width="400px">
 
 
 * Revisitar o exemplo de `RequestMediator` -- padrão de desenho _Decorator_:
