@@ -11,7 +11,7 @@
 * _23-03-2020_ - [Aula 10 - `Optional<T>` (capítulo 11)](#aula-10)
 * _25-03-2020_ - Aula 11 - Trabalho 1 (capítulo 11)]
 * _25-03-2020_ - Aula 12 - Trabalho 1 (capítulo 11)]
-* _30-03-2020_ - [Aula 13 - Composição de Funções (Cap 3.8 -- Java 8 in Action)](#aula13)
+* _30-03-2020_ - [Aula 13 - Composição de Funções (Cap 3.8 -- Java 8 in Action)](#aula-13)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
