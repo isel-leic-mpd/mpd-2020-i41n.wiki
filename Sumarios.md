@@ -9,6 +9,9 @@
 * _18-03-2020_ - [Aula 08 - Modelo de Domínio versus DTOs](#aula-08)
 * _18-03-2020_ - [Aula 09 - Json e Restful API](#aula-09)
 * _23-03-2020_ - [Aula 10 - `Optional<T>` (capítulo 11)](#aula-10)
+* _25-03-2020_ - Aula 11 - Trabalho 1 (capítulo 11)]
+* _25-03-2020_ - Aula 12 - Trabalho 1 (capítulo 11)]
+* _30-03-2020_ - [Aula 13 - Composição de Funções (Cap 3.8 -- Java 8 in Action)](#aula13)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
@@ -220,3 +223,33 @@ API Optional:
    * `get()`: `T` – retorna o valor presente, caso contrário lança `NoSuchElementException`
 ***
 * Esclarecimento de dúvidas do Trabalho 1.
+
+## <a name="aula-13">Aula 13 - Composição de Funções (Cap 3.8 -- Java 8 in Action)</a>
+
+* Conceito de [_Higher-order function_](https://en.wikipedia.org/wiki/Higher-order_function)
+* `max(Iterable<T> src, Comparator<T> cmp)`
+* `Cmp.by(Function<T, Comparable<R>> getter)`
+* Composição de funções `andThen`: `<T, R extends Comparable<R>> Comparator<T> andThen(Function<T, R> getter)`
+* Encadeamento de chamadas  sucessivas com `andThen()`
+* Evidenciar o efeito numa [API Fluente](https://en.wikipedia.org/wiki/Fluent_interface) como por exemplo:
+```java
+Comparator<Weather> cmp = Cmp.by(WeatherInfo::getDesc)
+                             .andThen(WeatherInfo::getTempC)
+                             .andThen(WeatherInfo::getPrecipMM)
+                             .andThen(WeatherInfo::getDate);
+```
+* Observação do Padrão de desenho _Decorator_ em `Cmp`:
+
+<img src="cmp.jpg" width="400px">
+
+
+* Revisitar o exemplo de `RequestMediator` -- padrão de desenho _Decorator_:
+  * `AbstractRequest` é o tipo base de `RequestMediator` que tem um outro `AbstractRequest` (campo `req`).
+  * `AbstractRequest` `<|------` `RequestMediator` `------->` `AbstractRequest`
+  * `RequestMediator` pode encapsular qualquer subtipo de `AbstractRequest`.
+  *  e.g. `new RequestMediator(new HttpRequest())` ou `new RequestMediator(new MockRequest())` 
+***
+* Métodos `default` e interfaces -- **Capítulo 13**
+* Implemenetação alternativa a `Cmp` com métodos default (e.g. `Comparer`)
+* Composição de funções.
+
