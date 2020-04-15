@@ -301,20 +301,9 @@ in time. In contrast, a collection is a set of values spread out in space (here,
    1. “_lower per-element access costs_”, Bryan Goetz
    2. `Stream` trabalha intrinsecamente com `Spliterator`, logo se usar
       `Iterator` implica ser convertido.
+* Novo método em `Rquest`: `Stream<String> stream(String path)`
+* Implementação de um iterador auxiliar `SpliteratorInputStream`
 * **Exercício**: implementação de uma operação `collapse()` que junta elementos adjacentes iguais:
   * `static <T> Stream<T> collapse(Stream<T> src)`
-* **versão 1** - Implementação de um iterador auxiliar `IteratorCollapse`.
-* **versão 2** - Implementação de um iterador auxiliar `SpliteratorCollapse`.
-* Overheads da conversão de `Iterator` em `Stream` (**versão 1**): 
-
-```java
-Iterable<T> srcIter = () -> src.iterator();
-Iterable<T> res = () -> new IteratorCollapse(srcIter); // Overhead 1: () -> ...
-return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.spliterator()
-```
-
+* Implementação de um iterador auxiliar `SpliteratorCollapse`.
 * `AbstractSpliterator` -- base para iteradores sem capacidade de processamento paralelo.
-* Implementação de um `SpliteratorCollapse` `<=>` `CollapseIterator`:
-   * ++ conciso
-   * um único método ` boolean tryAdvance(Consumer< T> action)`
-   * **sem** _overhead_ de conversão de `Iterator` `--->` `Spliterator`: `stream(new CollapseSpliterator<>(src.spliterator()), false)`
