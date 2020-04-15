@@ -14,8 +14,8 @@
 * _30-03-2020_ - [Aula 13 - Composição de Funções (Cap 3.8 -- Java 8 in Action)](#aula-13)
 * _01-04-2020_ - Aula 14 - Trabalho 1
 * _01-04-2020_ - Aula 15 - Trabalho 1
-* _15-04-2020_ - [Aula 16 - java.util.stream - (Cap 4 e 5 -- Java 8 in Action)](#aula-15)
-* _15-04-2020_ - [Aula 17 - Spliterator e AbstractSpliterator](#aula-16)
+* _15-04-2020_ - [Aula 16 - java.util.stream - (Cap 4 e 5 -- Java 8 in Action)](#aula-16)
+* _15-04-2020_ - [Aula 17 - Spliterator e AbstractSpliterator](#aula-17)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
