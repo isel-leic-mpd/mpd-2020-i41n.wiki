@@ -25,3 +25,9 @@ Implemente os seguintes métodos lazy e respectivos testes unitários:
 em vez de obter os dados em CSV.
 2. Criar os `resources` necessários para que o teste unitário `WeatherServiceTest` `testPastWeatherOfFaroCity`
 passe a funcionar com o `MockRequest`.
+
+## <a name="tpc-06">TPC 06 - Implementar a operação `collapse()` para `Stream` por via de `Spliterator`</a> ##
+
+Concluir a implementação da operação `Stream<T> collapse(Stream<T> src)` através do
+iterador auxiliar `SpliteratorCollapse`.
+Realizar um teste unitário que valide o método `collapse()`.

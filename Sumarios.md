@@ -301,7 +301,7 @@ in time. In contrast, a collection is a set of values spread out in space (here,
    1. “_lower per-element access costs_”, Bryan Goetz
    2. `Stream` trabalha intrinsecamente com `Spliterator`, logo se usar
       `Iterator` implica ser convertido.
-* Novo método em `Rquest`: `Stream<String> stream(String path)`
+* Novo método em `Request`: `Stream<String> stream(String path)`
 * Implementação de um iterador auxiliar `SpliteratorInputStream`
 * **Exercício**: implementação de uma operação `collapse()` que junta elementos adjacentes iguais:
   * `static <T> Stream<T> collapse(Stream<T> src)`
