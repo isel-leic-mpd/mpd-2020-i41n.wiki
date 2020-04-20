@@ -16,6 +16,7 @@
 * _01-04-2020_ - Aula 15 - Trabalho 1
 * _15-04-2020_ - [Aula 16 - java.util.stream - (Cap 4 e 5 -- Java 8 in Action)](#aula-16)
 * _15-04-2020_ - [Aula 17 - Spliterator e AbstractSpliterator](#aula-17)
+* _20-04-2020_ - [Aula 18 - Streams primitivos, `reduce()` e `collect()`](#aula-18)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
@@ -340,7 +341,7 @@ in time. In contrast, a collection is a set of values spread out in space (here,
 * `collect` -- _mutable reduction operation_
 * Detalhe de `<R> R collect(Supplier<R>, BiConsumer<R,? super T>, BiConsumer<R,R>)`
 * Evidenciar o facto de `collect` receber `Consumers` que retornam `void` e como tal pressupõem que actuam sobre os parâmetros recebidos.
-* Utilização de `collect` com _method handles_ `.collect( ArrayList::new, List::add, List::addAll );`
+* Utilização de `collect` com _method handles_ `.collect(ArrayList::new, List::add, List::addAll);`
 * Método `<R,A> R collect(Collector<? super T,A,R> collector)`
 * Interface `interface Collector<T, A, R>`
 * Collectors de `java.util.stream.Collectors`:
