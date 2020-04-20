@@ -307,3 +307,44 @@ in time. In contrast, a collection is a set of values spread out in space (here,
   * `static <T> Stream<T> collapse(Stream<T> src)`
 * Implementação de um iterador auxiliar `SpliteratorCollapse`.
 * `AbstractSpliterator` -- base para iteradores sem capacidade de processamento paralelo.
+
+
+## <a name="aula-18">Aula 18 - Streams primitivos, `reduce()` e `collect()`</a>
+
+* **Criação de Streams**:
+    * método estático de `Stream`:  `<T> Stream<T> of(T... values)` -- stream de valores
+    * método estático de `Stream`:  `<T> Stream<T> empty()`
+    * método estático de `Arrays`:   `<T> Stream<T> stream(T[] array)`
+    * método estático de `Arrays`:   sobrecarga para cada tipo primitivo e.g. ` IntStream stream(int[] array)`
+* Streams infinitas – streams de funções: 
+   * `Stream<T> generate(Supplier<T> s)` -- e.g. aplicar ao MathRandom.
+   * Existem versões que **evitam boxing** como: `IntStream::generate(IntSupplier)` 
+   * ` Stream<T> iterate(T seed, final UnaryOperator<T> f)`
+* _Numeric Streams_ (Cap. 5.6 Java 8 in Action)
+   * **Cuidados na utilização de tipos primitivos e operações de boxing**
+   * Especializações de `java.util.function` para tipos primitivos, e.g. `IntFunction`, `IntConsumer`, `IntPredicate`, etc.
+   * Sobrecarga do método `map` para o tipo primitivo `int` -- `mapToInt()`
+   * Streams de tipos primitivos: `IntStream`, `DoubleStream`, `LongStream`,
+   * `mapToInt()` e `mapToObj()`
+
+***
+
+* Método `reduce()`
+* Testar o `reduce()` para fazer `sum`
+* `reduce(U, BiFunction<U, T, U>, BinaryOperator<U>)`
+* papel do `combiner` na paralelização
+* Análise de um caso de um `reduce()` com estado mutável patilhado.
+* Realização de um `toList` através de um `reduce`:
+  * `parallel().reduce(new LinkedList<Integer>(), (lst, curr) -> {...`
+  * **resultados inconsistentes** !!!!
+* `collect` -- _mutable reduction operation_
+* Detalhe de `<R> R collect(Supplier<R>, BiConsumer<R,? super T>, BiConsumer<R,R>)`
+* Evidenciar o facto de `collect` receber `Consumers` que retornam `void` e como tal pressupõem que actuam sobre os parâmetros recebidos.
+* Utilização de `collect` com _method handles_ `.collect( ArrayList::new, List::add, List::addAll );`
+* Método `<R,A> R collect(Collector<? super T,A,R> collector)`
+* Interface `interface Collector<T, A, R>`
+* Collectors de `java.util.stream.Collectors`:
+   * `toList()`;
+   * `counting()`
+   * `maxBy()`
+   * ` joining(CharSequence delimiter)`
