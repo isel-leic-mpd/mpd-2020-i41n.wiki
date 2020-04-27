@@ -17,6 +17,9 @@
 * _15-04-2020_ - [Aula 16 - java.util.stream - (Cap 4 e 5 -- Java 8 in Action)](#aula-16)
 * _15-04-2020_ - [Aula 17 - Spliterator e AbstractSpliterator](#aula-17)
 * _20-04-2020_ - [Aula 18 - Streams primitivos, `reduce()` e `collect()`](#aula-18)
+* _01-04-2020_ - Aula 19 - Trabalho 2
+* _01-04-2020_ - Aula 20 - Trabalho 2
+
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
