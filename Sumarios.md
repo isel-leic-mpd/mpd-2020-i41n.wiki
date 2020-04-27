@@ -19,7 +19,7 @@
 * _20-04-2020_ - [Aula 18 - Streams primitivos, `reduce()` e `collect()`](#aula-18)
 * _01-04-2020_ - Aula 19 - Trabalho 2
 * _01-04-2020_ - Aula 20 - Trabalho 2
-
+* _20-04-2020_ - [Aula 21 - `Sequence` function](#aula-21)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
@@ -352,3 +352,14 @@ in time. In contrast, a collection is a set of values spread out in space (here,
    * `counting()`
    * `maxBy()`
    * ` joining(CharSequence delimiter)`
+
+## <a name="aula-21">Aula 21 - `Sequence` function</a>
+
+* Implementação de uma nova interface `Sequence<T>` com métodos utilitários (`map`, `filter`, etc) sobre sequências de elementos:
+   1. método de iteração abstracto: ` boolean tryAdvance(Consumer< T> action)`
+   2. métodos estáticos: `of(T...values)`, `generate(Supplier<T>)` e `of(Stream<T> values)`, 
+   3. métodos default: `map()` e `limit()`
+* _To DO_: 
+  * Conversão de `Stream` `---->` `Sequence` com `src.spliterator()::tryAdvance`
+  * Implementar em `Sequence` `reduce(T seed, BinaryOperator<T> acc)`
+  * Implementar em `Sequence` `reduce(U seed, BiFunction<U, T, U> acc)`
