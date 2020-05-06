@@ -20,6 +20,11 @@
 * _01-04-2020_ - Aula 19 - Trabalho 2
 * _01-04-2020_ - Aula 20 - Trabalho 2
 * _20-04-2020_ - [Aula 21 - `Sequence` function](#aula-21)
+* _22-04-2020_ - Aula 22 - Trabalho 2
+* _22-04-2020_ - Aula 23 - Trabalho 2
+* _04-05-2020_ - Aula 24 - Trabalho 2
+* _06-05-2020_ - [Aula 25 - Aula 25 - Asycnhronous Programming (Cap 15.2 -- Java 8 in Action)](#aula-25)
+* _06-05-2020_ - [Aula 26 - CompletableFuture (Cap 15.4 -- Java 8 in Action)](#aula-26)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
@@ -363,3 +368,53 @@ in time. In contrast, a collection is a set of values spread out in space (here,
   * Conversão de `Stream` `---->` `Sequence` com `src.spliterator()::tryAdvance`
   * Implementar em `Sequence` `reduce(T seed, BinaryOperator<T> acc)`
   * Implementar em `Sequence` `reduce(U seed, BiFunction<U, T, U> acc)`
+
+## <a name="aula-25">Aula 25 - Asycnhronous Programming</a>
+
+* **Código da aula**: https://github.com/javasync/idioms
+* Distinção entre Concorrência `!=` Paralelismo
+* Programação assíncrona `=>` objectivo: **NÃO Bloquear**
+* **Partilha de estado mutável** => sincronização (FORA do âmbito de MPD)
+* Evitar **Partilha de estado mutável**
+*** 
+* Exercício: contar o número de total de linhas de uma sequência de ficheiros.
+* `java.io`
+* `java.nio.Files` -- **Atenção** tem API bloqueante
+* `Files.lines(path).count()` -- bloqueante
+* Modelo de chamada síncrono
+* **Versão 0**: execução sequencial da contabilização do número de linhas de vários ficheiros.
+* **Versão 1**: paralelização através da criação explícita de instâncias de `Thread`
+* API de `Thread`: `Thread(Runnable)`, `start()` e `join()`.
+* **Versão 1**: !!! _Overhead_ na manipulação explícita de _Threads_ !!!
+* **Versão 2**: Utilização de um _Thread Pool_ (e.g. `ExecutorService`).
+* Distinção entre _Thread_ `!=` _Task_ (processamento `!=` trabalho)
+* API de `ExecutorService`: `Future<T> submit(Callable<T>)`; `T get()` de `Future<T>`
+
+## <a name="aula-26">Aula 26 - CompletableFuture (Cap 15.4 -- Java 8 in Action)</a>
+
+* **Código da aula**: https://github.com/javasync/idioms
+* **Versão 3**: Utilização de uma API de IO Assíncrona, e.g. `AsyncFiles` (https://github.com/javasync/AsyncFileRw)
+* API de `AsyncFiles`: `readAll(String,  BiConsumer<Throwable, String>)`
+* Usar API Assíncrona `=>` implementar API Assíncrona
+* !!!! **NÃO bloquear** !!!! `=>` evitar `.get()` ou `.join()`
+* Desenho de uma API assíncrona para o `countLines`: 
+  * `void countLines(BiConsumer<Throwable, Integer> callback, String...paths)`
+* **Modelo de chamada Assíncrono**
+* Abordagens de chamada assíncrona:
+   1. [Callback](https://en.wikipedia.org/wiki/Callback_(computer_programming)) e.g. node.js
+   2. [Promises](https://en.wikipedia.org/wiki/Futures_and_promises), e.g. .net `<=> Task`, Java `<=> CompletableFuture`
+   3. [`async`, `await`](https://en.wikipedia.org/wiki/Await)
+***
+* ` CompletableFuture<T>` implementação em Java do conceito de promise.
+* !!!ALERTA!!!! NÃO bloquear na obtenção da resposta : `Response resp = whenResponse.join()`
+* _Tell don’t Ask_
+* _Promise_:
+   * Contentor de um resultado
+   * **Continuações** permitem especificar _”o que fazer”_ quando o resultado está completo
+* Utilização de continuações para manipular subsequentes transformações do resultado do `CompletableFuture<T>`
+* Correspondência entre as operações de `Stream` e de `CompletableFuture`:
+  * `map(T --> R)` --- `thenApply(T --> R)`
+  * `flatMap(T --> Stream<R>)` --- `thenCompose(T --> CF<R>)`
+  * `peek(T --> void)` --- `whenComplete((T, Exception) --> void)`
+  * `zip(Stream<R>, (T, R) -> U)` --- `thenCombine(CF<R>, (T,R) -> U)`
+  * `forEach(T --> void)` --- `thenAccept(T --> void)`
