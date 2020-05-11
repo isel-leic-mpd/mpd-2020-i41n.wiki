@@ -25,6 +25,7 @@
 * _04-05-2020_ - Aula 24 - Trabalho 2
 * _06-05-2020_ - [Aula 25 - Aula 25 - Asycnhronous Programming (Cap 15.2 -- Java 8 in Action)](#aula-25)
 * _06-05-2020_ - [Aula 26 - CompletableFuture (Cap 15.4 -- Java 8 in Action)](#aula-26)
+* _11-05-2020_ - [Aula 27 - Composing CompletableFuture (Cap 16)](#aula-27)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
@@ -418,3 +419,26 @@ in time. In contrast, a collection is a set of values spread out in space (here,
   * `peek(T --> void)` --- `whenComplete((T, Exception) --> void)`
   * `zip(Stream<R>, (T, R) -> U)` --- `thenCombine(CF<R>, (T,R) -> U)`
   * `forEach(T --> void)` --- `thenAccept(T --> void)`
+
+## <a name="aula-27">Aula 27 - CompletableFuture (Cap 16)</a>
+
+* Utilização do `.thenAccept(n -> assertEquals(...))` no teste unitário para avaliar o resultado do CF
+* !!!! **ALERTA** necessidade do `join()` a seguir ao `thenAccept()` no teste unitario.
+* Analogia do `thenAccept(Consumer<T>)` com o `forEach(Consumer<T>)` de `Stream`
+* Alternativa: `countLines(String...paths)` por via do `allOf()`:
+  * `allOf​(CompletableFuture<?>... cfs): CompletableFuture<Void>`
+  * !!!! Limitação: `CompletableFuture<Void>`
+  * necessidade de fazer `join()`
+  * Utilização de `thenApply` para transformar `CF<void> --> CF<Integer>`
+***
+* Pedido HTTP assíncrono em Java com a biblioteca `AsyncHttpClient`:
+```java
+    CompletableFuture<Response> whenResponse = asyncHttpClient
+            .prepareGet(path)
+            .addHeader("...", "...")
+            .execute()
+            .toCompletableFuture();
+```
+* Implementação de `countLinesFromUrls(String...urls)`
+* Implementação de `fetchAndCountLines(String url)`
+  
