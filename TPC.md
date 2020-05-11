@@ -31,3 +31,22 @@ passe a funcionar com o `MockRequest`.
 Concluir a implementação da operação `Stream<T> collapse(Stream<T> src)` através do
 iterador auxiliar `SpliteratorCollapse`.
 Realizar um teste unitário que valide o método `collapse()`.
+
+## <a name="tpc-07">TPC 07 - CompletableFuture</a> ##
+
+Completar a implementação de `countLinesFromUrlsInFiles`:
+
+```java
+/**
+ * folder --->* file ---->* urls
+ * Each file has a Url per line.
+ */
+public static CompletableFuture<Integer> countLinesFromUrlsInFiles(String folder) {
+    return Files
+        .walk(Paths.get(folder))  // Stream<String>
+        .map(AsyncFiles::readAll) // Stream<CF<String>>
+        .map(cf -> cf.then....(body -> 0 /* split per lines ---> countLinesFromUrls */))
+        .reduce((p, c) -> p.thenCombine(c, Integer::sum))
+        .get();
+}
+```
