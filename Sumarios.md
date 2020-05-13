@@ -26,6 +26,8 @@
 * _06-05-2020_ - [Aula 25 - Aula 25 - Asycnhronous Programming (Cap 15.2 -- Java 8 in Action)](#aula-25)
 * _06-05-2020_ - [Aula 26 - CompletableFuture (Cap 15.4 -- Java 8 in Action)](#aula-26)
 * _11-05-2020_ - [Aula 27 - Composing CompletableFuture (Cap 16)](#aula-27)
+* _13-05-2020_ - [Aula 28 - Modelo de domínio assíncrono](#aula-28)
+* _13-05-2020_ - [Aula 29 - Reactive Streams Intro (Cap 17.1)](#aula-29)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
@@ -446,3 +448,34 @@ in time. In contrast, a collection is a set of values spread out in space (here,
      * Execução assíncrona da continuação `.thenApply(Response::getResponseBody)`
   * `.thenApply(body -> { close(ahc); return body; })` `<=>` `whenComplete(... -> close(ahc))`
   * Analogia com o `peek` de `Stream`.
+
+## <a name="aula-28">Aula 28 - Modelo de domínio assíncrono</a>
+
+* Pedido HTTP para o URL dado por cada ficheiro presente numa pasta;
+* Composição de resultados obtidos de `AsyncFiles` com `HttpAsyncClient`
+* `thenCompose(Function<T, CF<R>): CF<R>`
+* Analogia entre o `thenCompose()` e o `flatMap()`
+***
+* Implementação de `WeatherWebApi` com API Assíncrona usando `AsyncHttpClient`.
+* Passagem de _return type_ de `Stream<WeatherInfo>` para `CompletableFuture<Stream<WeatherInfo>>`.
+* !!! **Problema** na reutilização do `Stream<WeatherInfo>`
+* Alteração de _return type_ para `CompletableFuture<List<WeatherInfo>>`
+
+
+## <a name="aula-29">Aula 29 - Reactive Streams Intro (Cap 17.1)</a>
+
+* _Reactive Streams_:
+  1. _Streams_
+  2. _potentially unbounded_
+  3. Assíncronas
+  4. _Nonblocking  backpressure_
+* _composing asynchronous and event-based programs using observable collections_
+* História:
+  1. 2009 [.Net Reactive Extensions](https://github.com/dotnet/reactive). Um dos autores [Erik Meijer](https://en.wikipedia.org/wiki/Erik_Meijer_(computer_scientist)).
+  2. 2013 [ReactiveX](http://reactivex.io/) suporte para Java, Js, Scala, etc
+  3. 2013 envolvimento da Netflix, Pivotal, Lightbend, entre outras.
+  4. 2013 Bibliotecas alternativas: Akka, Play, Reactor, Vert.X, etc.
+  5. 2015 Standard integrante do JDK 9 `java.util.concurrent.Flow`.
+* Baseado no padrão _publish-subscribe_ (_observer_ ou _listener_ no Android ).
+* Revisão do padrão de desenho `Observer`
+* Exemplo do `OnClickListener`
