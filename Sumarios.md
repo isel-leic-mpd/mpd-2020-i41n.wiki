@@ -441,4 +441,8 @@ in time. In contrast, a collection is a set of values spread out in space (here,
 ```
 * Implementação de `countLinesFromUrls(String...urls)`
 * Implementação de `fetchAndCountLines(String url)`
-  
+  * `AsyncHttpClient` como `AutoCloseable` `=>` libertar recursos (i.e. `close()`)
+  * !!! **Problema** da impossibilidade de utilização de `try` _with resources_:
+     * Execução assíncrona da continuação `.thenApply(Response::getResponseBody)`
+  * `.thenApply(body -> { close(ahc); return body; })` `<=>` `whenComplete(... -> close(ahc))`
+  * Analogia com o `peek` de `Stream`.
