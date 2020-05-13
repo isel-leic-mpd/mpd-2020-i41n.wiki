@@ -451,7 +451,8 @@ in time. In contrast, a collection is a set of values spread out in space (here,
 
 ## <a name="aula-28">Aula 28 - Modelo de domínio assíncrono</a>
 
-* Pedido HTTP para o URL dado por cada ficheiro presente numa pasta;
+* Pedido HTTP para o URL dado por cada ficheiro presente numa pasta:
+  * `countLinesFromUrlsInFiles(folder)`
 * Composição de resultados obtidos de `AsyncFiles` com `HttpAsyncClient`
 * `thenCompose(Function<T, CF<R>): CF<R>`
 * Analogia entre o `thenCompose()` e o `flatMap()`
@@ -460,7 +461,6 @@ in time. In contrast, a collection is a set of values spread out in space (here,
 * Passagem de _return type_ de `Stream<WeatherInfo>` para `CompletableFuture<Stream<WeatherInfo>>`.
 * !!! **Problema** na reutilização do `Stream<WeatherInfo>`
 * Alteração de _return type_ para `CompletableFuture<List<WeatherInfo>>`
-
 
 ## <a name="aula-29">Aula 29 - Reactive Streams Intro (Cap 17.1)</a>
 
@@ -479,3 +479,5 @@ in time. In contrast, a collection is a set of values spread out in space (here,
 * Baseado no padrão _publish-subscribe_ (_observer_ ou _listener_ no Android ).
 * Revisão do padrão de desenho `Observer`
 * Exemplo do `OnClickListener`
+***
+* `AsyncHttpRx.countLinesFromUrlsInFiles(folder)` - usando um `Publisher<String>` com as linhas de cada ficheiro.
