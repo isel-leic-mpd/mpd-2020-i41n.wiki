@@ -4,6 +4,12 @@
 * [Avaliação](Avaliacao)
 * [TPC](TPC)
 * [Trabalhos](https://github.com/isel-leic-mpd/boardstar)
+* **Slides**:
+  * [isel-mpd-2020-week10-Async-Programming.pdf](isel-mpd-2020-week10-Async-Programming.pdf)
+  * [isel-mpd-2020-week6-streams.pdf](isel-mpd-2020-week6-streams.pdf)
+  * [isel-mpd-2020-week7-primitive-streams.pdf](isel-mpd-2020-week7-primitive-streams.pdf)
+  * [isel-mpd-2020-week8-Sequence.pdf](isel-mpd-2020-week8-Sequence.pdf)
+
 * Exames passados (o modelo actual segue a **estrutura dos exames de 2018**):
   * [isel-mp-2016-teste1-v3.pdf](isel-mp-2016-teste1-v3.pdf)
   * [isel-mp-2016-teste2-v2.pdf](isel-mp-2016-teste2-v2.pdf)
