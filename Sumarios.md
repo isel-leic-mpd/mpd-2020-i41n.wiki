@@ -481,3 +481,31 @@ in time. In contrast, a collection is a set of values spread out in space (here,
 * Exemplo do `OnClickListener`
 ***
 * `AsyncHttpRx.countLinesFromUrlsInFiles(folder)` - usando um `Publisher<String>` com as linhas de cada ficheiro.
+
+## <a name="aula-30">Aula 30 - Modelo de domínio Reactivo</a>
+
+* **worldweatheronline**: _the enddate parameter must have the same month and
+  year as the date parameter._
+* **Exercício**: 
+  * dado um intervalo de datas que inclui vários meses, repartir em
+    sub-intervalos distintos para cada um dos meses.
+  * juntar num único `Observable<WeatherInfo>` o histórico de informações
+    climatéricas de todos os sub-intervalos anteriores.
+  * Implementar em `WeatherService` num método `Observable<WeatherInfo> pastWeather(...)`
+* `CompletableFuture<List<WeatherInfo>>`
+  * Resultado **assíncrono** de uma **sequência** de objectos `WeatherInfo`
+  * _asynchronous stream_ `<=>` `Publisher` ou `Observable`
+* **!!! ATENÇÃO !!!!**: `fromFuture()` de `Observable` é bloqueante.
+* Passagem de `CompletableFuture<List<WeatherInfo>>` para: `Observable<WeatherInfo>`
+
+```java
+Observable.create(subscriber -> cf
+    .thenAccept(item -> {
+        subscriber.onNext(item);
+        subscriber.onComplete();
+    })
+    .exceptionally(err -> {
+        subscriber.onError(err);
+        return null;
+    }));
+```
