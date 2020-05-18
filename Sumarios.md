@@ -28,6 +28,7 @@
 * _11-05-2020_ - [Aula 27 - Composing CompletableFuture (Cap 16)](#aula-27)
 * _13-05-2020_ - [Aula 28 - Modelo de domínio assíncrono](#aula-28)
 * _13-05-2020_ - [Aula 29 - Reactive Streams Intro (Cap 17.1)](#aula-29)
+* _18-05-2020_ - [Aula 30 - Aula 30 - Modelo de domínio Reactivo](#aula-30)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
