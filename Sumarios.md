@@ -12,23 +12,22 @@
 * _25-03-2020_ - Aula 11 - Trabalho 1 (capítulo 11)
 * _25-03-2020_ - Aula 12 - Trabalho 1
 * _30-03-2020_ - [Aula 13 - Composição de Funções (Cap 3.8 -- Java 8 in Action)](#aula-13)
-* _01-04-2020_ - Aula 14 - Trabalho 1
-* _01-04-2020_ - Aula 15 - Trabalho 1
+* _01-04-2020_ - Aula 14 e 15 - Trabalho 1
 * _15-04-2020_ - [Aula 16 - java.util.stream - (Cap 4 e 5 -- Java 8 in Action)](#aula-16)
 * _15-04-2020_ - [Aula 17 - Spliterator e AbstractSpliterator](#aula-17)
 * _20-04-2020_ - [Aula 18 - Streams primitivos, `reduce()` e `collect()`](#aula-18)
-* _01-04-2020_ - Aula 19 - Trabalho 2
-* _01-04-2020_ - Aula 20 - Trabalho 2
+* _01-04-2020_ - Aula 19 e 20 - Trabalho 2
 * _20-04-2020_ - [Aula 21 - `Sequence` function](#aula-21)
-* _22-04-2020_ - Aula 22 - Trabalho 2
-* _22-04-2020_ - Aula 23 - Trabalho 2
+* _22-04-2020_ - Aula 22 e 23 - Trabalho 2
 * _04-05-2020_ - Aula 24 - Trabalho 2
-* _06-05-2020_ - [Aula 25 - Aula 25 - Asycnhronous Programming (Cap 15.2 -- Java 8 in Action)](#aula-25)
+* _06-05-2020_ - [Aula 25 - Asycnhronous Programming (Cap 15.2 -- Java 8 in Action)](#aula-25)
 * _06-05-2020_ - [Aula 26 - CompletableFuture (Cap 15.4 -- Java 8 in Action)](#aula-26)
 * _11-05-2020_ - [Aula 27 - Composing CompletableFuture (Cap 16)](#aula-27)
 * _13-05-2020_ - [Aula 28 - Modelo de domínio assíncrono](#aula-28)
 * _13-05-2020_ - [Aula 29 - Reactive Streams Intro (Cap 17.1)](#aula-29)
-* _18-05-2020_ - [Aula 30 - Aula 30 - Modelo de domínio Reactivo](#aula-30)
+* _18-05-2020_ - [Aula 30 -Modelo de domínio Reactivo](#aula-30)
+* _20-05-2020_ - Aula 31 e 33 - Trabalho 3
+* _25-05-2020_ - [Aula 33 - Reactive Web App](#aula-33)
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
@@ -510,3 +509,17 @@ Observable.create(subscriber -> cf
         return null;
     }));
 ```
+
+## <a name="aula-33">Aula 33 - Reactive Web App</a>
+
+* Aplicação Web:
+  * **Rota**: Associação  entre _path_ e _handler_
+  * _handler_:
+    1. Extrai parametros do pedido HTTP e passa-os ao serviço.
+    2. Transforma o retorno do serviço em HTML e envia resposta HTTP.
+* Passagem de parâmetros/dados por:
+   1. _query-string_ 
+   3. _path parameters_
+   3. corpo do pedido
+***
+* Utilização do [Javalin](https://javalin.io/) para construção de uma aplicação Web com handlers assíncronos.
