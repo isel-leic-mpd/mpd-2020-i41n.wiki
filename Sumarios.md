@@ -28,6 +28,9 @@
 * _18-05-2020_ - [Aula 30 -Modelo de domínio Reactivo](#aula-30)
 * _20-05-2020_ - Aula 31 e 33 - Trabalho 3
 * _25-05-2020_ - [Aula 33 - Reactive Web App](#aula-33)
+* _27-05-2020_ - Aula 34 e 35 - Trabalho 3
+* _01-06-2020_ - [Aula 36 - Reactive Streams (Cap 17.1, 17.2.1 e 17.2.2)
+
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
 
@@ -523,3 +526,16 @@ Observable.create(subscriber -> cf
    3. corpo do pedido
 ***
 * Utilização do [Javalin](https://javalin.io/) para construção de uma aplicação Web com handlers assíncronos.
+
+
+## <a name="aula-36">Aula 36 - Reactive Streams (Cap 17.1, 17.2.1 e 17.2.2)</a>
+
+* **_Backpressure_** - possibilidade de o _subscriber_ dizer ao _publisher_
+  (produtor de eventos) quantos eventos quer receber.
+* Objectivo: o _publisher_ não "esmagar" o _subscriber_ (_observer_ ou _listener_)
+* Detalhes das interfaces incluidas em `java.util.concurrent.Flow`:
+  * `Publisher<T>`
+  * `Subscription`
+  * `Subscriber<T>`
+* Implementação de um exemplo de geração aleatóra de temperaturas para uma cidade.
+* _Adding an Executor to the TempSubscription_
