@@ -29,7 +29,9 @@
 * _20-05-2020_ - Aula 31 e 33 - Trabalho 3
 * _25-05-2020_ - [Aula 33 - Reactive Web App](#aula-33)
 * _27-05-2020_ - Aula 34 e 35 - Trabalho 3
-* _01-06-2020_ - [Aula 36 - Reactive Streams (Cap 17.1, 17.2.1 e 17.2.2)
+* _01-06-2020_ - [Aula 36 - Reactive Streams (Cap 17.1, 17.2.1 e 17.2.2)](#aula-36)
+* _03-06-2020_ - Aula 37 e 38 - Trabalho 3
+* _01-06-2020_ - [Aula 39 - Exercícios](#aula-39)
 
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
@@ -539,3 +541,137 @@ Observable.create(subscriber -> cf
   * `Subscriber<T>`
 * Implementação de um exemplo de geração aleatóra de temperaturas para uma cidade.
 * _Adding an Executor to the TempSubscription_
+
+## <a name="aula-39">Aula 39 - Exercícios</a>
+
+### Exercicio 1
+
+Considere a utilização da função `attempt()` do exemplo da coluna 2 equivalente à utilização da coluna 1:
+
+<table>
+<tr>
+<td>
+
+```java
+try {
+  int val = 3 / 0;
+  System.out.println("Result is: " + val);
+} catch(Exception e) {
+  System.out.println("Don't do it!!!!");
+}
+```
+
+</td>
+<td>
+
+```java
+attempt(() -> 3 / 0, (err, val) -> {
+  if(err != null)
+    System.out.println("Don't do it!!!!");
+  else
+    System.out.println("Result is: " + val);
+});
+```
+
+</td>
+</tr>
+</table>
+
+Responda as questões seguintes sem estar comprometido com a expressão `3 / 0`, que
+é apenas um exemplo. Ou seja, `attempt()` deve receber qualquer tipo de lambda sem
+parâmetros e um valor de retorno.
+
+1. [1] Escreva a assinatura completa da função `attempt()` incluindo tipo de retorno.
+2. [1] Implemente a função `attempt()` de acordo com os requisitos apresentados.
+
+
+### Exercicio 2
+
+<table>
+<tr>
+<td>
+
+```java
+public interface Query<T>{
+    boolean tryAdvance(Consumer<T> action);
+
+    public static <T> Query<T> of(T...src) {
+        int[] idx = {0};
+        return cons -> {
+            if(idx[0] >= src.length) return false;
+            cons.accept(src[idx[0]]);
+            return idx[0]++ < src.length;
+        };
+    }
+    public default void forEach(Consumer<T> cons) {
+        while(tryAdvance(cons)){}
+    }
+}
+```
+
+</td>
+<td>
+
+```
+// Exemplo de utilização:
+ 
+Query
+  .of(23, 43, 47, 12, 2)
+  .forEach(out::println);
+ 
+// Exemplo de output:
+
+// 23
+// 43
+// 47
+// 12
+// 2
+```
+
+</td>
+</tr>
+</table>
+
+Dada a definição da interface `Query` implemente:
+1. o método default  `repeat` que retorna uma nova sequência onde cada elemento é repetido 
+   o número de vezes passado a `repeat`. Exemplo: 
+```java
+Query
+  .of("g", "a", "p")
+  .repeat(4)
+  .forEach(c -> out.print(c + ", "));
+
+> g, g, g, g, a, a, a, a, p, p, p, p,
+```
+2. o método default  `window` que retorna uma nova sequência de subsequências de
+   dimensão igual ou menor a size.  Exemplo: 
+```java
+Query
+  .of("g", "a", "p", "o", "f", "f", "m", "a")
+  .window(3)
+  .forEach(q -> {
+    q.forEach(l -> out.print(l));
+	out.println();
+  });
+  
+> gap
+> off
+> ma
+```
+
+### Exercicio 3
+
+Na implementação dos métodos seguintes não pode bloquear, não pode usar
+`join()`, `get()` e nem `allOf()` de `CompletableFuture`.
+
+1. Implemente o método `all` que retorna um novo `CompletableFuture` que é
+   completado com true se todos os resultados dos `CompletableFuture` de `cfs`
+   satisfizerem o predicado `p`.
+```java
+static <T> CompletableFuture<Boolean> all(Stream<CompletableFuture<T>> cfs, Predicate<T> p)
+```
+2. Complete o método `first` que retorna um novo `CompletableFuture` com
+   o resultado do primeiro `CompletableFuture` que satisfaça o predicado `p`.
+```java
+static <T> CompletableFuture<T> first(Stream<CompletableFuture<T>> cfs, Predicate<T> p)
+```
