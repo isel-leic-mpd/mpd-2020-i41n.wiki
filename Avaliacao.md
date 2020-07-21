@@ -34,6 +34,6 @@ normal.
 A componente teórica [T] consiste num teste escrito realizado na data da época
 especial de exames.
 
-A componente prática [P] é realizada **individualmente**. Tem um **enunciado
-autónomo**  (distinto da época regular) e deve ser entregue antes da realização
+A componente prática [P] é realizada **individualmente**.
+Tem um [**enunciado autónomo**](ep-especial)  (distinto da época regular) e deve ser entregue antes da realização
 da componente teórica, na data definida no respetivo enunciado.
