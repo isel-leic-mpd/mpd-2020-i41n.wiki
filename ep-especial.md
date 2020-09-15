@@ -8,7 +8,9 @@
 **Objectivos**: Prática com funções de primeira classe, expressões lambda,
 funções de ordem superior,`Stream<T>`, `CompletableFuture<T>` e API assíncrona.
 
-**Data limite de entrega**: 7 de Setembro de 2020
+**Data limite de entrega**: ~~7 de Setembro de 2020~~ 27 de Setembro de 2020
+
+**Data limite de inscrição** em época especial até dia **18 de Setembro de 2020** (serviços académicos)
 
 **NOTA**:
 
